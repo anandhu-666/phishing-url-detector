@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Detector</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        input { padding: 12px; width: 300px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 12px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .result-box { margin-top: 20px; padding: 20px; border: 1px solid #ddd; display: inline-block; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+    <h1>AI Phishing Detection System</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="url_input" placeholder="Enter website URL..." required>
+        <button type="submit">Check Safety</button>
+    </form>
+
+    {% if result %}
+        <div class="result-box">
+            <p>Scanning URL: <strong>{{ url }}</strong></p>
+            <h2 style="color:red;">{{ result }}</h2>
+        </div>
+    {% endif %}
+
+</body>
+</html>
